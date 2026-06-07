@@ -1,0 +1,30 @@
+[project]
+name = "student-agent"
+version = "0.1.0"
+description = "AI Student Assistant Agent — LangGraph ReAct agent over the Canvas LMS API."
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Pinned for reproducibility. The canonical install list lives in requirements.txt;
+# this mirror lets `pip install .` work too.
+dependencies = [
+    "langgraph==0.2.74",
+    "langchain-openai==0.2.14",
+    "langchain-core==0.3.28",
+    "python-dotenv==1.0.1",
+    "requests==2.32.3",
+    "pydantic==2.10.4",
+    "supabase==2.10.0",
+    "openai==1.109.1",
+]
+
+[project.optional-dependencies]
+# Installed later in the 7-day plan.
+api = ["fastapi==0.115.6", "uvicorn==0.34.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent", "tools", "memory"]
