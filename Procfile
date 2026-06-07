@@ -1,1 +1,1 @@
-worker: python bot/telegram_bot.py
+worker: python -m bot.telegram_bot
