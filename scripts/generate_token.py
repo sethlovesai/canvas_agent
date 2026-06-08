@@ -8,7 +8,6 @@ Usage:
     python scripts/generate_token.py
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -29,16 +28,14 @@ print("Opening browser for Google OAuth consent...")
 flow = InstalledAppFlow.from_client_secrets_file(str(client_secrets), SCOPES)
 creds = flow.run_local_server(port=0)
 
-_TOKEN_PATH.write_text(creds.to_json())
-
-token_data = json.loads(creds.to_json())
-token_one_line = json.dumps(token_data, separators=(",", ":"))
+token_json = creds.to_json()
+_TOKEN_PATH.write_text(token_json)
 
 print("\n" + "=" * 60)
 print("Token generated. Copy the line below into Railway as:")
 print("  Variable name:  GOOGLE_TOKEN_JSON")
 print("  Variable value: (the line below)")
 print("=" * 60)
-print(token_one_line)
+print(token_json)
 print("=" * 60)
 print("\ntoken.json has also been saved locally for local development.")
